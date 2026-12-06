@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim — Coordinate Geometry Calculator</title>
+<style>
+:root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:26px 20px 8px;max-width:920px;margin:0 auto}
+h1{font-size:22px;margin:0 0 6px}
+header p{color:var(--dim);margin:0;font-size:14px}
+main{max-width:920px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:16px;margin:0 0 4px}
+.card .hint{color:var(--dim);font-size:13px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
+input,select{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:96px}
+select{width:auto}
+button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.out{margin-top:12px;font-size:15px}
+.out table{border-collapse:collapse;width:100%}
+.out td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.out td:first-child{color:var(--dim);width:42%}
+.err{color:#ff8a8a}
+footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Coordinate Geometry Calculator</h1>
+  <p>Distance, midpoint, section formula, line equations, angles, perpendicular distance, circles and triangles from coordinates. Built for the Egyptian Thanawiya analytic geometry course by Amer Karim.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>1. Two points</h2>
+    <p class="hint">Distance, midpoint, slope, inclination and the line through both points.</p>
+    <div class="row">
+      <label>x₁<input id="x1" type="number" value="1" step="any"></label>
+      <label>y₁<input id="y1" type="number" value="2" step="any"></label>
+      <label>x₂<input id="x2" type="number" value="4" step="any"></label>
+      <label>y₂<input id="y2" type="number" value="6" step="any"></label>
+      <button id="btnPoints">Compute</button>
+    </div>
+    <div class="out" id="outPoints"></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Section formula</h2>
+    <p class="hint">The point dividing the join of the two points in the ratio m : n.</p>
+    <div class="row">
+      <label>x₁<input id="sx1" type="number" value="0" step="any"></label>
+      <label>y₁<input id="sy1" type="number" value="0" step="any"></label>
+      <label>x₂<input id="sx2" type="number" value="6" step="any"></label>
+      <label>y₂<input id="sy2" type="number" value="3" step="any"></label>
+      <label>m<input id="sm" type="number" value="1" step="any"></label>
+      <label>n<input id="sn" type="number" value="2" step="any"></label>
+      <label>Division
+        <select id="sext">
+          <option value="internal">internal</option>
+          <option value="external">external</option>
+        </select>
+      </label>
+      <button id="btnSection">Compute</button>
+    </div>
+    <div class="out" id="outSection"></div>
+  </section>
+
+  <section class="card">
+    <h2>3. Lines</h2>
+    <p class="hint">A line through a point, parallel or perpendicular to a given slope, plus the acute angle between two lines.</p>
+    <div class="row">
+      <label>Slope m<input id="lm" type="number" value="2" step="any"></label>
+      <label>Point x₀<input id="lx0" type="number" value="0" step="any"></label>
+      <label>Point y₀<input id="ly0" type="number" value="5" step="any"></label>
+      <button id="btnLine">Line through point</button>
+    </div>
+    <div class="out" id="outLine"></div>
+    <div class="row" style="margin-top:14px">
+      <label>m₁<input id="am1" type="number" value="1" step="any"></label>
+      <label>m₂<input id="am2" type="number" value="-1" step="any"></label>
+      <button id="btnAngle">Angle between lines</button>
+    </div>
+    <div class="out" id="outAngle"></div>
+  </section>
+
+  <section class="card">
+    <h2>4. Distance from a point to a line</h2>
+    <p class="hint">Line in the form ax + by + c = 0, with the foot of the perpendicular.</p>
+    <div class="row">
+      <label>a<input id="pa" type="number" value="3" step="any"></label>
+      <label>b<input id="pb" type="number" value="4" step="any"></label>
+      <label>c<input id="pc" type="number" value="-10" step="any"></label>
+      <label>Point x₀<input id="px" type="number" value="0" step="any"></label>
+      <label>Point y₀<input id="py" type="number" value="0" step="any"></label>
+      <button id="btnDist">Compute</button>
+    </div>
+    <div class="out" id="outDist"></div>
+  </section>
+
+  <section class="card">
+    <h2>5. Circles</h2>
+    <p class="hint">Centre and radius from the general equation x² + y² + Dx + Ey + F = 0, or from three points on the circle.</p>
+    <div class="row">
+      <label>D<input id="gD" type="number" value="-4" step="any"></label>
+      <label>E<input id="gE" type="number" value="-6" step="any"></label>
+      <label>F<input id="gF" type="number" value="9" step="any"></label>
+      <button id="btnCircle">From equation</button>
+    </div>
+    <div class="out" id="outCircle"></div>
+    <div class="row" style="margin-top:14px">
+      <label>P₁ x<input id="c1x" type="number" value="0" step="any"></label>
+      <label>P₁ y<input id="c1y" type="number" value="0" step="any"></label>
+      <label>P₂ x<input id="c2x" type="number" value="4" step="any"></label>
+      <label>P₂ y<input id="c2y" type="number" value="0" step="any"></label>
+      <label>P₃ x<input id="c3x" type="number" value="0" step="any"></label>
+      <label>P₃ y<input id="c3y" type="number" value="4" step="any"></label>
+      <button id="btnCirc3">From three points</button>
+    </div>
+    <div class="out" id="outCirc3"></div>
+    <div class="row" style="margin-top:14px">
+      <label>Line a<input id="la" type="number" value="1" step="any"></label>
+      <label>Line b<input id="lb" type="number" value="-1" step="any"></label>
+      <label>Line c<input id="lc" type="number" value="0" step="any"></label>
+      <label>Centre x<input id="ccx" type="number" value="0" step="any"></label>
+      <label>Centre y<input id="ccy" type="number" value="0" step="any"></label>
+      <label>Radius r<input id="ccr" type="number" value="2" step="any"></label>
+      <button id="btnInter">Line meets circle</button>
+    </div>
+    <div class="out" id="outInter"></div>
+  </section>
+
+  <section class="card">
+    <h2>6. Triangle from coordinates</h2>
+    <p class="hint">Area, centroid, and whether the three points are collinear.</p>
+    <div class="row">
+      <label>A x<input id="t1x" type="number" value="0" step="any"></label>
+      <label>A y<input id="t1y" type="number" value="0" step="any"></label>
+      <label>B x<input id="t2x" type="number" value="4" step="any"></label>
+      <label>B y<input id="t2y" type="number" value="0" step="any"></label>
+      <label>C x<input id="t3x" type="number" value="0" step="any"></label>
+      <label>C y<input id="t3y" type="number" value="3" step="any"></label>
+      <button id="btnTri">Compute</button>
+    </div>
+    <div class="out" id="outTri"></div>
+  </section>
+</main>
+<footer>Amer Karim · coordinate geometry tool · results rounded to 4 decimals.</footer>
+<script src="lib.js"></script>
+<script>
+function $(id){ return document.getElementById(id); }
+function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+function fmt(v, dp){
+  if (v === null || v === undefined || !isFinite(v)) return '—';
+  var d = (dp === undefined) ? 4 : dp;
+  var p = Math.pow(10, d);
+  var r = Math.round(v * p) / p;
+  if (Object.is(r, -0)) r = 0;
+  return String(r);
+}
+function table(el, pairs){
+  var h = '<table>';
+  for (var i = 0; i < pairs.length; i++) h += '<tr><td>' + pairs[i][0] + '</td><td>' + pairs[i][1] + '</td></tr>';
+  el.innerHTML = h + '</table>';
+}
+function fail(el, m){ el.innerHTML = '<span class="err">' + m + '</span>'; }
+function need(el, ids){
+  for (var i = 0; i < ids.length; i++) if (!isFinite(num(ids[i]))) { fail(el, 'Fill every box with a number.'); return false; }
+  return true;
+}
+
+$('btnPoints').onclick = function(){
+  if (!need($('outPoints'), ['x1','y1','x2','y2'])) return;
+  var x1 = num('x1'), y1 = num('y1'), x2 = num('x2'), y2 = num('y2');
+  var m = CoordLib.slope(x1, y1, x2, y2);
+  var mid = CoordLib.midpoint(x1, y1, x2, y2);
+  var line = CoordLib.lineThrough(x1, y1, x2, y2);
+  table($('outPoints'), [
+    ['Distance', fmt(CoordLib.distance(x1, y1, x2, y2))],
+    ['Midpoint', '(' + fmt(mid.x) + ', ' + fmt(mid.y) + ')'],
+    ['Slope', m === null ? 'undefined (vertical line)' : fmt(m)],
+    ['Inclination', fmt(CoordLib.inclinationDeg(m), 2) + '°'],
+    ['Line', line.eq]
+  ]);
+};
+
+$('btnSection').onclick = function(){
+  if (!need($('outSection'), ['sx1','sy1','sx2','sy2','sm','sn'])) return;
+  var external = $('sext').value === 'external';
+  var r = CoordLib.sectionFormula(num('sx1'), num('sy1'), num('sx2'), num('sy2'), num('sm'), num('sn'), external);
+  if (!r.ok) { fail($('outSection'), r.reason); return; }
+  table($('outSection'), [
+    ['Division', (external ? 'external' : 'internal') + ' in ratio ' + num('sm') + ' : ' + num('sn')],
+    ['Point', '(' + fmt(r.x) + ', ' + fmt(r.y) + ')']
+  ]);
+};
+
+$('btnLine').onclick = function(){
+  if (!need($('outLine'), ['lm','lx0','ly0'])) return;
+  var m = num('lm'), x0 = num('lx0'), y0 = num('ly0');
+  var par = CoordLib.parallelThrough(m, x0, y0);
+  var perp = CoordLib.perpendicularThrough(m, x0, y0);
+  table($('outLine'), [
+    ['Through', '(' + fmt(x0) + ', ' + fmt(y0) + ')'],
+    ['Parallel line', par.eq],
+    ['Perpendicular line', perp.eq],
+    ['Standard form', CoordLib.standardForm(par.m, par.b).eq]
+  ]);
+};
+
+$('btnAngle').onclick = function(){
+  if (!need($('outAngle'), ['am1','am2'])) return;
+  var a = CoordLib.angleBetween(num('am1'), num('am2'));
+  table($('outAngle'), [
+    ['Acute angle', fmt(a, 3) + '°'],
+    ['Lines are', Math.abs(a - 90) < 1e-9 ? 'perpendicular' : (Math.abs(a) < 1e-9 ? 'parallel (same line)' : 'neither parallel nor perpendicular')]
+  ]);
+};
+
+$('btnDist').onclick = function(){
+  if (!need($('outDist'), ['pa','pb','pc','px','py'])) return;
+  var a = num('pa'), b = num('pb'), c = num('pc'), x0 = num('px'), y0 = num('py');
+  var d = CoordLib.distancePointLine(a, b, c, x0, y0);
+  if (d === null) { fail($('outDist'), 'a and b cannot both be zero.'); return; }
+  var f = CoordLib.footPerpendicular(a, b, c, x0, y0);
+  table($('outDist'), [
+    ['Line', a + 'x + ' + b + 'y + ' + c + ' = 0'],
+    ['Distance', fmt(d)],
+    ['Foot of perpendicular', '(' + fmt(f.x) + ', ' + fmt(f.y) + ')']
+  ]);
+};
+
+$('btnCircle').onclick = function(){
+  if (!need($('outCircle'), ['gD','gE','gF'])) return;
+  var r = CoordLib.circleFromGeneral(num('gD'), num('gE'), num('gF'));
+  if (!r.ok) { fail($('outCircle'), r.reason); return; }
+  table($('outCircle'), [
+    ['Centre', '(' + fmt(r.cx) + ', ' + fmt(r.cy) + ')'],
+    ['Radius', fmt(r.r)]
+  ]);
+};
+
+$('btnCirc3').onclick = function(){
+  if (!need($('outCirc3'), ['c1x','c1y','c2x','c2y','c3x','c3y'])) return;
+  var p1 = { x: num('c1x'), y: num('c1y') }, p2 = { x: num('c2x'), y: num('c2y') }, p3 = { x: num('c3x'), y: num('c3y') };
+  var r = CoordLib.circleFrom3Points(p1, p2, p3);
+  if (!r.ok) { fail($('outCirc3'), r.reason); return; }
+  table($('outCirc3'), [
+    ['Centre', '(' + fmt(r.cx) + ', ' + fmt(r.cy) + ')'],
+    ['Radius', fmt(r.r)],
+    ['Equation', '(x ' + (r.cx < 0 ? '+ ' : '− ') + fmt(Math.abs(r.cx)) + ')² + (y ' + (r.cy < 0 ? '+ ' : '− ') + fmt(Math.abs(r.cy)) + ')² = ' + fmt(r.r * r.r)]
+  ]);
+};
+
+$('btnInter').onclick = function(){
+  if (!need($('outInter'), ['la','lb','lc','ccx','ccy','ccr'])) return;
+  var r = CoordLib.lineCircleIntersect(num('la'), num('lb'), num('lc'), num('ccx'), num('ccy'), num('ccr'));
+  if (!r.ok) { fail($('outInter'), r.reason); return; }
+  var rows = [['Distance from centre to line', fmt(r.distance)]];
+  if (r.count === 0) rows.push(['Result', 'the line misses the circle']);
+  else if (r.count === 1) rows.push(['Result', 'tangent at (' + fmt(r.points[0].x) + ', ' + fmt(r.points[0].y) + ')']);
+  else {
+    rows.push(['Result', 'the line cuts the circle at two points']);
+    rows.push(['Point 1', '(' + fmt(r.points[0].x) + ', ' + fmt(r.points[0].y) + ')']);
+    rows.push(['Point 2', '(' + fmt(r.points[1].x) + ', ' + fmt(r.points[1].y) + ')']);
+  }
+  table($('outInter'), rows);
+};
+
+$('btnTri').onclick = function(){
+  if (!need($('outTri'), ['t1x','t1y','t2x','t2y','t3x','t3y'])) return;
+  var p1 = { x: num('t1x'), y: num('t1y') }, p2 = { x: num('t2x'), y: num('t2y') }, p3 = { x: num('t3x'), y: num('t3y') };
+  var area = CoordLib.triangleArea(p1, p2, p3);
+  var cen = CoordLib.centroid(p1, p2, p3);
+  table($('outTri'), [
+    ['Area', fmt(area)],
+    ['Centroid', '(' + fmt(cen.x) + ', ' + fmt(cen.y) + ')'],
+    ['Collinear', CoordLib.collinear(p1, p2, p3) ? 'yes (area is zero)' : 'no']
+  ]);
+};
+</script>
+</body>
+</html>
