@@ -227,7 +227,7 @@ $('btnDist').onclick = function(){
   if (d === null) { fail($('outDist'), 'a and b cannot both be zero.'); return; }
   var f = CoordLib.footPerpendicular(a, b, c, x0, y0);
   table($('outDist'), [
-    ['Line', a + 'x + ' + b + 'y + ' + c + ' = 0'],
+    ['Line', a + 'x ' + (b < 0 ? '− ' : '+ ') + Math.abs(b) + 'y ' + (c < 0 ? '− ' : '+ ') + Math.abs(c) + ' = 0'],
     ['Distance', fmt(d)],
     ['Foot of perpendicular', '(' + fmt(f.x) + ', ' + fmt(f.y) + ')']
   ]);
