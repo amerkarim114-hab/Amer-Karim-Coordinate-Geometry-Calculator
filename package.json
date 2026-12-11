@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-coordinate-geometry",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Coordinate geometry: lines, circles, intersections and triangles, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
